@@ -23,3 +23,13 @@ $ tar czvf gpgkeys.tgz gpgkeys
 This creates a tarball containing a gnupg directory suitable for use with the salt master. Un-tarring in /etc/salt/ should result in a /etc/salt/gpgkeys directory.
 
 The salt_pubkey.asc can be distributed to anyone who needs to be able to encrypt secrets. The salt_seckey.asc file should only be accessible to trusted parties who need to able to decrypt secrets.
+
+Once the gpgkeys directory is in place on the salt master the salt-master service needs to be restarted.
+```shell
+# service salt-master restart
+```
+
+If everything works as it should and you have encrypted data in your pillar you should be able to see un-encrypted values when you look at the pillar values from the master:
+```shell
+# salt '<minion-id-here>' pillar.items
+```
