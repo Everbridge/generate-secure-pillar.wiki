@@ -224,3 +224,216 @@
         - 'FD7C05161A7034C7: Dev Salt Master (For Development Environment Only) <nobody@everbridge.com>'
     super:
       secret: 'FD7C05161A7034C7: Dev Salt Master (For Development Environment Only) <nobody@everbridge.com>'
+
+## use stdin to decrypt two files
+
+    $ cat foo.sls bar.sls
+    #!yaml|gpg
+
+    foo:
+      bar:
+        baz: |
+          -----BEGIN PGP MESSAGE-----
+
+          wcFMA/18BRYacDTHARAARkA17itt7A2gloMQmaYCWSv4mOajgxPEN4L+MMm+HuSX
+          uci4S3xKjstyE+xKuh0exvtVEvmNiaGb5YRSqi2VJO4hN9I6zgRVFIuvVyA5sqB/
+          SGvCLPpKJdlV3zZMRtV835fNIqL6LdwRV5cqSpqNnR/q+F3+4h1sfus5hYxhrpZP
+          TGcr898ZjVgKe7/qTrrFuI1DLt7ocL+KZTTaYCkusUcS2axHORu7IIriGi9O3BUH
+          gnJ+mig9fBox869Vti5iC/7bK45j87tdSmt7Fg53kkjFwH7nZXPu/0Vev2nHErS1
+          zAg/t4luJxv2nmUg8+R2Y1LtLkrDZJg7j//rJfEl9dFsQ5iymNUcAGZbFBQIWlA+
+          9Ida5lKITU9AnnQsImow+/HUijzbIGubOGcZIY6S+wPfImNZm7BzjRIgYuR64jOf
+          RwjXgshzd1TiHVb/hF9X7VgZE3yz5JNuySJVADZ+3G7cm5jp0cfw8YioMs+U259P
+          o0z59P2cOZiJxiO8HsXEX9WIgMYfOi/cJ+b6+sGDff86GT33dKzgzR8VATSpCwpS
+          pKkBtHMnsmKTp68DHFlb1vbS0NhZeqbBwQqJ7Rlrj5wezq5nz37ffS/yFLGg468e
+          bnxoNaWumWVvylTZFiT5218mg7uv7AzrsvlwXRFh8ZsoOQ7LVSf+IXMY6BSaLcrS
+          4AHkI1fMTJrJzBQd8h4RvG/mweFBNeC/4NjhIRHgyuKDrrFM4G3ia7mRNuDo5NN2
+          xmx9Fn7HOa8xiqhTGRniymJ3JuEZBwA=
+          =xgSN
+          -----END PGP MESSAGE-----
+    secrets:
+      something: something
+      super:
+        secret: blah
+    some:
+      other:
+        things:
+        - thing one
+        - thing two
+    #!yaml|gpg
+
+    blah: |
+      -----BEGIN PGP MESSAGE-----
+
+      wcFMA/18BRYacDTHARAAbdbouBRmDqCFlG0Os6guN1eHd3TU+fsdT6xd8DyZJazi
+      J93dIZFRTsNMBF1laQIgpCZaej6Q08F6+4gyKVFxMctW8oHYxnviACzhQzYocO3N
+      YowpAIWdiz9l+L6fx/Bc66I9T7cDAPlOJuyK6bQx1j7Cpho2WxWOlsf724Dcluf+
+      CupvWoROh/ydbMDQGCb06txRoaOnWnhKEFRTzOOLsSv0EHUfElBMNXB2+Xy/EWoQ
+      yLeYYOW7QKVJsiacHwucaQ8mqAo9NPYwlgkgBn7tyxIarxEmajNxPsUYcMFyphUS
+      1uNryuKJ6j/sz8vsBq3UpiEWX4a/sLKDmeQfbpg4gsXi+BGMo+qibnxlDUfj5Mkg
+      tRgd3In41ZfIRGyuppB4wfoOReerR6tRB2X4RYZYNARAWaqU5hCKRpHi4eaq/Uu5
+      Q4W3N6nery1hA6mt48ePgYmTzfUdII377/yIn1KBtwZmHjnlKldbFGnQtQCObkPK
+      V1I8LzgWVP/Xg2oC+rK90jboTLxACeEVKqVIdu3/S9mrwBWDs2djJuHysAkuBsdt
+      w1dx/JFC+mEcNxIBYn1RUjqGToZjGXqJu5TGzBOyUm78gLSj6q8vEOloiEyf8HzR
+      q1W9rcYuv7aCO0NMed77wMi+OUsuhUtUCB2YK6fEksCGIWoF2DD5JZpCS8IEesrS
+      4AHkF/uWRuwRLPiouXd7r8DRAeECoOAl4J/h49/gHeL0azgi4H3iE3mEMuAm4Cng
+      hOST4CH30DNbbOSXs4+mmRwF4tqBhWnhkPgA
+      =FdNi
+      -----END PGP MESSAGE-----
+    foo:
+      bar:
+        baz: |
+          -----BEGIN PGP MESSAGE-----
+
+          wcFMA/18BRYacDTHARAAJFAaGPYM1Lt9SghBPn4AD06vWxQax7K5zLEHC+kdq6IA
+          4g4QZZvf+HkQhJ3lWc/NSATnQFV+ZPrQKiVcBTxFU8yx3GEuwUf3fLfVPXmbltOu
+          NBJJEheFpSGap2zTSXUCqWnDScSznAc6h49L2VBSpkzaVN33K/87FiVjXBtxeDrm
+          iH2bBTWFyJkpnXbVfm8Gcua649bC65SZTJ7INsRRN2Chn5ck/8/FSQ5KLBO+7IlQ
+          uJgwIqoDXcZMZqIooyRbwq68j9xsm6701hUgvjD37RNOVY5XeECHCcLXUmGX5/Nh
+          F/lQJuDFFoxUt4zT+DJx/DWHm+RGe8X8SdcEcraGZThzn5YdSkIEHu6+f/ZFIMiD
+          bZgRnNpcSVbUoImYClSqzd6VkzycX/CKPyu9L/y+l042LVglvCGXgJara1BaQR9G
+          UwUVbypZ+te+caOSKXJUCJNNjxsfUHrfpMEwJKOf7swkTUiLoF8s/YTDd4q1hu6r
+          qk2e94qii4QV584cSO/aP3AnTG39fuRC+u/e56mOuBR3kTq9vGAZDK95y3bedx1T
+          xRIPGdtlnLrLiWpcr3JPHt8CUuWT1ZfbB9kzkgSbPEySak4GI4eAZ6iMVwL1KbgP
+          B2DM89TKNUQzrv2qhc9wtf0LVLHjs599eAGLbOnsDgD/AO7LalknkVDb7ftVQwTS
+          4AHkpf/d2jzHTtA8OPFB3PzRkOFJUuBI4BbhaKngPuKcsfba4ADiBQQemuAX5Nxo
+          E0YDaR9bn/qOGFwWfFfi6WKLaOEWYQA=
+          =e1/x
+          -----END PGP MESSAGE-----
+
+    $ cat foo.sls bar.sls | generate-secure-pillar decrypt all
+    #!yaml|gpg
+
+    blah: floob
+    foo:
+      bar:
+        baz: blah
+    secrets:
+      something: something
+      super:
+        secret: blah
+    some:
+      other:
+        things:
+        - thing one
+        - thing two
+
+## use stdin to decrypt two files and re-encrypt as one file
+
+    $ cat foo.sls bar.sls | generate-secure-pillar decrypt all | generate-secure-pillar encrypt all                                                     07:23:16
+    #!yaml|gpg
+
+    blah: |
+      -----BEGIN PGP MESSAGE-----
+
+      wcFMA/18BRYacDTHARAApB3WsuWV5PXZpraajLfcDlDHus6EDThDM8XTiqL0Us59
+      URN0kbGs8dSVSc4V2PgYJx/A/FXHv5te2Klmj/lHngsW/59QWJQmAeEslxOgHwyO
+      9wTxXj4iTVcU8wKIVMpm1UT41NTo7XsQ5YHPDlRPMp2GtqSn44NfqWBUw3Oc5XHX
+      ywgJLnnhqzwQZ3bFZunluEWtXTk+09ZywLsL+6FJGReqUSD5IMkP1WrQDJR4elf0
+      zmKZBXBPN1+zgkwbxIvrFoqJvJTfLcKaTNDjhT7GmTM2YfJNr8n2wDYHEvpy55Bp
+      IFwy65O+jWltQ77w9c6/zMgd91c4RPBd/l1qNynmz/AfDMfqNHhe/I4cYY0+5F0m
+      b3HiXmHkuTdZP/uvGMAsKca9tRTWawda7d/ygroiRsBKL3fBBoJYs1gmXjOCDu24
+      CFGWeyplM21bfQc6MHjISr6geBTHDYsqlfktepUnntVo8AzZg/Ma4auD1lfKIyvy
+      ql/PmnApdALc8tfiP5KPSv4H9DkusZfdoy5Q93aovr1XeY1Js+c65HjLyKJSE3qX
+      Yp/vErKtytetLwu0Nf8uO2l442+pXY+Y8rjArk89qtoCfRuJfFqL9iy71+8biGOY
+      qA0jq334agSoPn2FiavzIuhw2FQZpXNNdYBm8qg8O9mOfoJAC5Iu0LXzb6pD/1HS
+      4AHkCP+wX2MtrftCp7X/pMfFK+HE6eDt4BvhfGXg3uJKgPpT4Obi0U98KeCp4K3g
+      QOQYVh2HCgD4SIQMg1yc6dft4jIbeI/h/yIA
+      =MDIs
+      -----END PGP MESSAGE-----
+    foo:
+      bar:
+        baz: |
+          -----BEGIN PGP MESSAGE-----
+
+          wcFMA/18BRYacDTHARAABPOatlDbxrz2ZH//SvceDO3rQgZ7Q+1sIb07wWOQJFFA
+          d6jChMy+2vvFm/pAl13iESvjsFlJwdA7UMWh1SCvkc558M32rMYdupKHuSKZeUqd
+          5oHT+613EW5dc8QZW7ZOAjsqPR2nsayIcO4r5xZkgKrgraGeLrhl7u729FtgJfWB
+          2btCdvID68bccKsQBpAizF9cLFE9106RK4DqCqFJaE9McrggJ7QGdkIxLmle/mnI
+          rMDqQ2bCtgkxSlmD1ed6AOioeOkF8EXCIABm6+h89eMSENUtagkhhO9SoKFaWpjb
+          FnbZzUOAaxpN52iG0JZTzONd52DXeYu58NLDaSRXcziCRiOzzeNpNwtbIb64p4QU
+          p6+dQVOUXsFgcl8FEs17Mi63XDr2D5C6CzNpEY2CEEED+v13oU9TuLp+zuSmrcR3
+          TbpkqHNvHzlqwtjm6BaP0qtMNdRiHNNt1+PwE3O2sxE3rkvdRjwhgUTO70b00pQU
+          H2+9dG/Ez+DjU3QWKcVhEhzda1X1kaETlIBMhO1sWhP+nth8DRe7n4ctbpFEI+sT
+          JEk5qHdOaQxzMqZ/pqezt1riSA01AWuYLolXCxUJ7kkfVEfK3xIDXsfkxnyMxEtL
+          CNQ/0cYB50VJafJpcNlX+3jOQrLhCmhu7PSZ8CecKvJIx/Xjp+HchYEzZwuwnvPS
+          4AHk0D3ii2AaD2wXuiVlVAXZAOEkh+Ac4I7hBs/gueIYJ/Wc4HHi+CIWkuCa5IN/
+          foUSs1nH9eXxGng1iTzinwiGk+G2VgA=
+          =L3Rw
+          -----END PGP MESSAGE-----
+    secrets:
+      something: |
+        -----BEGIN PGP MESSAGE-----
+
+        wcFMA/18BRYacDTHARAAacc6X0t8RUCBNL61d0V5wbSa4VZuURLsC+e6o2GII3Mx
+        vW4xd34QWyw9bkSgc3jndtXzdKcAzWwa9KTRqoNfIINH45a+bpoD0lL7WHGhwd+I
+        tUDtq4QHby7BTRvlWc0f2/LhTGIzojjxp29l7eLDxF9NRnqHOVKlRxAE4FvLwjB5
+        42ddEJeWAwbOzFpqXzu2LF18miqlINipPxXIhF2t7+0pGzMpPf9xho7hOkiBdmLP
+        h+LLHDFCRuigWsh7XRp+wV7lT/Am1Srne0TgdVTPPLG2tpkqmnB/MHCiYJU18FFv
+        o4uV5z7f50CQ1msP0G0z4WtZ8knulGnfHItZ5+7Kj9Y91r7wU6TuXz49bSil4M93
+        Bx03YPK2iHT7h6LZnx1v2Gq3NIQTNvefA0tYJprFObevesZHiwfrJoRe87a4TmpE
+        6dkMeUbzUepkrYNqudeqcRi0hgZ88mbR0QwBd6lwi0UdaMQS2ZJb7yjNlizfUdcW
+        F2FsmTRUhTfFNMHbF6QlT+n3kPd+HOqW8dZtz7H1lxeAdpKnyTy3TqS09xL3UvX5
+        bJsR58ULkC3mXe2xkbXZThpeKmLhnPpwBvYcO5x/3X2E1CFye38w5+efOxNfSKbn
+        3YeP1nzBg9rKxim7vTWykNOWjdao8t/d7bmox3c7VkOJeJVy/BmlwimgecmAFuTS
+        4AHkR0o/dXu0Ti9JafPdPha+IOE8b+Bm4CfheuLgyOIaCyNJ4FfjeCqIWxRklaPg
+        m+Bj4Mrka+qvv+2PQor/GduYxt1HK+LPfUDT4bWrAA==
+        =54KJ
+        -----END PGP MESSAGE-----
+      super:
+        secret: |
+          -----BEGIN PGP MESSAGE-----
+
+          wcFMA/18BRYacDTHARAAavT2UiZPbB0rG47TdqGC4rnmwngq0S76yXT/HbpHeuYY
+          bvhJ4ooHtwIjRL1PM7kdHDGSiP1cLRYySlJxHBv5DSDP+ySwjTS7m9nwkox8QsQ9
+          mnrB879jQjuQ9kijPoPrIqwB3zfoc9PlPag/lXaEidyXHfpJnIHO7A6CYDnCGpFt
+          Poog+2T16bhaBbOqCsp6XoFTasALcX9YnGteik++aXUpRhaB73MJ5eoEbYc8Ku8L
+          HVk8PW5jbUVwCSjFI2Iez4/If75lwC+3FC/mMs5BtyDK6n1YVC+znmcsRhjVDQMu
+          EfWeV9K3H8Q/zRHaxUJgCqAWt43MqfiBd1ngruy04yyEXTG0OlZ+BppDQKkTFrvD
+          S/35IXoMw7ZOQ2CB6wLkAO5LCCvyK88EKTkvdTIEsClYiYaoZUjm7f7/s29gTUkx
+          EKCP5h/57pciYUAs5EAeSYGqz+oSoCu7mwcKsWFTYSUzp2VfWbp+IyLT6c9m1xdy
+          F2uyMHxvdRn6+f7r/his9S1kF6u2Q065NlvooYXTyBTOb29tI7/pj63Jvv1v8WcH
+          0chy14zs4C9kv4QNrAcfdO3EWE5XtMLoyzMRm3fV2yTt2yd+a35Uf4ZOMp7rwxBu
+          ZLMLTdTFR8M7Sx0o0ai/nS4W7dnOzYMiEBKA5QIiQWaPmcHIzlogZntdDxLpIRDS
+          4AHkk4Q+r/B2RbAH/aEOzAm1r+GR8uDb4PjhT7bgweJAHaao4IbiY/KA8eC45Dtx
+          EhSMf5DMPJ5UTPAhhJPipWoXf+EX6wA=
+          =ng/U
+          -----END PGP MESSAGE-----
+    some:
+      other:
+        things:
+        - |
+          -----BEGIN PGP MESSAGE-----
+
+          wcFMA/18BRYacDTHARAALeu8yNCuICQDG99tmq7/yunt3hIwFu58BNjKU1298wCE
+          A3OQhxVTIoVw6h03aGSooaQ2SwckTFFTqIvgzL8WfrIpuDScG6D0zoxotE5a3VLo
+          fMpt3IZaKXv9FcUI2EjD+XfguwfGS1DN4hvELNrdB/lIgMx4mDayrUMpuKIgDo8t
+          u1rSJujAQN6Bsp9/tltCfSlbWMHwUgaWGPkydlOSQrFX4UEMpIBFH2LZ6UywGypB
+          Ffy6HlElRPELYB7yZ6zGQ0mtBZZPwHMb3fONJ6oaiEayL9emnOIFOtq7luVeGcnn
+          tseg/XwOUKA8fnSljmqQcMCLw4sBsvOkTJ6l3Jw2WjOGeJxj6366HF3Q7gWT/ZSt
+          UB+s8XMLjCzOLwzcDUxp7Lrmfi+gob09jtqsnefXr+56ZMBDpK9M7PFKENojA1rh
+          lK0xSbsyQySJgRJbNhR4rXdvTFcQA8gg/50y4pyzRTRmwjy/DKwAPl3AeTWg5a7L
+          6iO6BywqtcSFuLKekGCOMeKn0Qtt7Y5iODbq4CsMN+iquIBJvVZ9JYa7iqkded34
+          /FmGEIYjZ5zM9Z8kUiQIbOeFTKwmkFtwjfpEGxVdrqqUgnv5OJoPsbebewablPzd
+          GYrmjYdbiR7gywnFKJ7G9DB7S7bq0jqbguWH1CtQNKOcY+7aCfPxO05qUPc2X1zS
+          4AHkZcD9q7J7hmbr28UMUv/iMeFV9eDa4KThE/zg9eIEitKJ4IjjYl9uCQGFp6bg
+          CeBd4E3kcC7ctcXRhWmh/ferV//Wb+K0uo9+4RLnAA==
+          =RNtS
+          -----END PGP MESSAGE-----
+        - |
+          -----BEGIN PGP MESSAGE-----
+
+          wcFMA/18BRYacDTHARAAitJlxsk1DFbZ/kbs+Rqoui0q/uZWP+Xgf2msJn0BNZ2H
+          5Ea2pZ7ib7fFEuhaZRFYs/nJD86XJX2PovfNynVUTWypkWJWtK9Ng4le8EVknUsL
+          b+KQJtoVD6wSMCSgZE+C/HDM+SE37GU1K1xaD8YXlyoLLE2ZgbS9l6jhEGMBEjdK
+          0+IQSlBM58WSlRP/SaL5FxcSl4Rz8KVeCBRBYUkksH19U6KhgezK6TNgON5AeV11
+          oPhQRLQlq0/JoHCRGEqwhIbeViqO9dzmxdDphFQ0g/zswwVq82aOfIdKwTfHP3tN
+          2mzAOvzFeGcU5qyuZB259RqZ7Mr03JHUwBTxSkm2J6myyuvwknpfvFOh5sy8d4op
+          9mv7M8mrfP/ryMCJ3BtChDmTGIw/8fG2V6vop9r0kuiiW2gTVAoWaUCcdsMq0i8D
+          BTYLnUjmdFpBCCmg/17EyNTgfJVfk0TZlTQCCksUsUWTlMWOAOO1b/cyA4hi51m4
+          WZJpmkcnv8qlVsyy0rfB6Fyokhnco88RidXZBe3EcqcjOxcMg7cJllJX9esBFcH/
+          YgAYcTLNxuVnif5U7GYrq9lmRV+FFhLciJG1gYzyhP70AiEXgh2r/0gH0gPXyh5e
+          F8gPsQ22AAJW3Xgw3/9jiz5JBw2KFAmrI69B4WHCWG6IOe8tWeAmH4bxCDG5xJ7S
+          4AHkzmBuZrhLFgQnAWXNbmqdyuHijuCP4FHhRQrgM+Jb61Ik4Dzjod08EmG9Si/g
+          wuDB4DvkMwov5SzPK2bJ1rGWXrGkXuLiy2PI4VRgAA==
+          =fZdQ
+          -----END PGP MESSAGE-----
