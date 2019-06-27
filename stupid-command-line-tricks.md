@@ -437,3 +437,14 @@
           wuDB4DvkMwov5SzPK2bJ1rGWXrGkXuLiy2PI4VRgAA==
           =fZdQ
           -----END PGP MESSAGE-----
+
+## need to check if a file is using more than one PGP key?
+
+    $ generate-secure-pillar keys count -f foo.sls
+    $ echo $?
+    3
+    $ generate-secure-pillar keys count -v -f foo.sls
+    3 keys found:
+      A5D6DA2F1295A49D: Prod Salt Master (Production Salt Master) <nobody@everbridge.com>
+      FD7C05161A7034C7: Salt Master
+      F7ADB3764640649A: qa salt master
