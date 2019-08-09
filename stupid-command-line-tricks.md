@@ -448,3 +448,37 @@
       A5D6DA2F1295A49D: Prod Salt Master (Production Salt Master) <nobody@everbridge.com>
       FD7C05161A7034C7: Salt Master
       F7ADB3764640649A: qa salt master
+
+## multi-line secrets
+
+    $ cat foo.sls
+    super:
+      secret:
+        password: |
+          line one
+          line 2
+          line 3
+    $ generate-secure-pillar encrypt all -f foo.sls
+    #!yaml|gpg
+
+    super:
+      secret:
+        password: |
+          -----BEGIN PGP MESSAGE-----
+
+          wcFMA/18BRYacDTHARAAYBWJ5sX6R1hpO7iXtwfYfT8ohJgLOZEd9U2Ta/LEh9cC
+          BpOxQaVgRc8+8hrnZ8mC+x4vIRuoDbn6l9AXdo/QDjfQv5np3UsS1cbfYMuWMTTv
+          FMIvq/OW4/MVevmbbG3K9w/Uz02+Bl5DQOvTp5czGL26utDigp6mWLozDg2l8jYi
+          3Ae7x+HAbyuuOMNQpT/vlNY5m5kojGC22gOOeOELkZDsQwFM5dnbEXUOgQrGr25F
+          RS/GkHzJa7Rx/g00jQfinGND8fB1dLiqkfU2Q9LkYY0hVR5N751NTmWF6XlvaAxe
+          iojTkg8aBFv+hmNCijwQKIIJvoyT7n97riVymy0axap5sa5UC4gnBtFRdbdRr68o
+          rXTh0HnGxRIeFtBifaMeKudNKgxXX96T6hEOlJsU2VWao8EBb69SDzTEJjermZir
+          LylVvAlYnYKAu6xh+C81MdRGenHCo8wlCma+eCGUXbMKO24HhR+rm2q2hRui9Ln1
+          Za96K5CtF/nqVsbvTE2eNbGqt3HH1KE14tHlAM4mvD1EqAHgnaHE+YJGb//aEVN7
+          xklbQOxXLUSbtvPCRix9NLZMO1WvfkwSqWEAjMNqyL0gprwSSrGrGztIeJOorRcx
+          2Sv61Lfs3duI/AtJoAkCvslmOWvMuw3WJRRZTR4vuufaNsXu4bxbjHKOiYUtK7fS
+          4AHkB1WI/nA5aqFhPXqYUNUokOETheAY4NvhroHg2eL4AmsH4F7kpspB0/2o+Nko
+          4c20HRjHQODe4i26ShrgpeF8SuAT4MPgZ+QRWY8FCM1/wzhslZhr6R9U4vHCBVvh
+          piAA
+          =6RY3
+          -----END PGP MESSAGE-----
