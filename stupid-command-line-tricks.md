@@ -482,3 +482,29 @@
           piAA
           =6RY3
           -----END PGP MESSAGE-----
+
+## rotate the key under a specific top level element
+
+```
+$ generate-secure-pillar keys all -f foo.sls
+bar: |
+    A5D6DA2F1295A49D: Prod Salt Master (Production Salt Master) <nobody@everbridge.com>
+baz:
+    bar: |
+        F7ADB3764640649A: qa salt master
+blah: |
+    FD7C05161A7034C7: Salt Master
+foo: |
+    F7ADB3764640649A: qa salt master
+
+$ generate-secure-pillar --profile prod --element 'baz' rotate -f foo.sls | ./generate-secure-pillar keys all
+bar: |
+    A5D6DA2F1295A49D: Prod Salt Master (Production Salt Master) <nobody@everbridge.com>
+baz:
+    bar: |
+        A5D6DA2F1295A49D: Prod Salt Master (Production Salt Master) <nobody@everbridge.com>
+blah: |
+    FD7C05161A7034C7: Salt Master
+foo: |
+    F7ADB3764640649A: qa salt master
+```
