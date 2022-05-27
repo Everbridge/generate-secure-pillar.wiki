@@ -4,7 +4,7 @@ The problem is that if you want to store secrets (passwords, API keys, etc.), th
 What would be ideal is if we could keep the secrets secret in the repo, but available to the running salt master.
 
 ### Keeping secrets secret
-Salt Stack has the ability to render GPG data, which allows you to encrypt your secrets and keep the encrypted values in pillar, where they can be safely stored in a repository without giving anything away.
+Salt Stack has the ability to render PGP data, which allows you to encrypt your secrets and keep the encrypted values in pillar, where they can be safely stored in a repository without giving anything away.
 
 ### GnuPG
 The Salt Master has to have a GnuPG home directory set up with a secret key. The strength of the key can have a performance effect when there are a large number of minions, so if you have a large number of hosts a key size of 2048 is recommended, otherwise a key size 4096 can be used.
